@@ -25,6 +25,10 @@ def build_entry() -> str:
     line = " ".join(PARTS)
     if "\n" in line or "\r" in line:
         raise ValueError("entry must be a single line")
+    if any(not part.strip() for part in PARTS):
+        raise ValueError("entry part must not be empty")
+    if "  " in line or line != line.strip():
+        raise ValueError("entry must not contain double spaces or padding")
     if not MIN_LEN <= len(line) <= MAX_LEN:
         raise ValueError(
             f"entry length {len(line)} outside {MIN_LEN}-{MAX_LEN} gate"
